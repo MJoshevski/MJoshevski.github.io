@@ -1,43 +1,26 @@
-# Astro Starter Kit: Minimal
+# mjoshevski — portfolio
+
+Personal portfolio site built with [Astro](https://astro.build).
+
+## Run it
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in ./dist
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Where things live
 
-## 🚀 Project Structure
+| What | File |
+| --- | --- |
+| Name, tagline, contact, stats, experience timeline | `src/data/profile.ts` |
+| Released games (one Markdown file each) | `src/content/released_games/*.md` |
+| Personal projects | `src/content/projects/*.md` |
+| Field definitions for both | `src/content/config.ts` |
+| Colours, fonts, shared styles | `src/styles/global.css` |
+| Trailers, thumbnails, CV PDF | `public/media/`, `public/` |
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+To add a game, copy an existing file in `src/content/released_games/`, change the front matter
+(`order` sets its position), and drop its `*_thumb.jpg` and `*_trailer.mp4` into `public/media/`.
+Projects can set `draft: true` to hide them, or `page: true` to get a detail page.

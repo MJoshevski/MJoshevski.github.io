@@ -1,0 +1,215 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const games = (await getCollection("released_games")).sort((a, b) => a.data.order - b.data.order);
+  return games.map((game, i) => ({
+    params: { slug: game.id },
+    props: { game, next: games[(i + 1) % games.length] },
+  }));
+}
+
+const { game, next } = Astro.props;
+const { Content } = await render(game);
+const d = game.data;
+---
+
+<BaseLayout title={d.title} description={d.description}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/released_games/">Games</a> / <span>{d.title}</span>
+    </nav>
+
+    <header class="head">
+      <div>
+        {d.award && <p class="label">{d.award}</p>}
+        <h1>{d.title}</h1>
+        <p class="desc">{d.description}</p>
+      </div>
+    </header>
+
+    {
+      d.trailer ? (
+        <video class="trailer" controls preload="none" poster={d.thumb}>
+          <source src={d.trailer} type="video/mp4" />
+        </video>
+      ) : (
+        d.thumb && <img class="trailer" src={d.thumb} alt={`${d.title} screenshot`} />
+      )
+    }
+
+    <div class="layout">
+      <article class="prose">
+        <Content />
+      </article>
+
+      <aside class="facts">
+        <dl>
+          <dt>Studio</dt>
+          <dd>{d.studio}</dd>
+          <dt>My role</dt>
+          <dd>{d.role}</dd>
+          <dt>When</dt>
+          <dd>{d.years}</dd>
+          <dt>Platforms</dt>
+          <dd>
+            <ul class="chips">{d.platforms.map((p) => <li>{p}</li>)}</ul>
+          </dd>
+          <dt>Tech</dt>
+          <dd>
+            <ul class="chips">{d.tech.map((t) => <li>{t}</li>)}</ul>
+          </dd>
+        </dl>
+        {
+          d.links.length > 0 && (
+            <div class="links">
+              {d.links.map((l) => (
+                <a class="btn" href={l.url} target="_blank" rel="noopener">
+                  {l.label} ↗
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      next && next.id !== game.id && (
+        <a class="next" href={`/released_games/${next.id}/`}>
+          <span class="label">Next game</span>
+          <span class="next-title">{next.data.title} →</span>
+        </a>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+
+  .crumbs {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .crumbs a {
+    color: var(--muted);
+  }
+
+  .crumbs a:hover {
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    margin: 6px 0 8px;
+  }
+
+  .desc {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 0 28px;
+  }
+
+  .trailer {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 48px;
+    margin-top: 8px;
+  }
+
+  .facts {
+    margin-top: 40px;
+    align-self: start;
+    position: sticky;
+    top: 84px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+
+  .facts dl {
+    margin: 0;
+  }
+
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  .facts dt:first-child {
+    margin-top: 0;
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+    font-size: 0.93rem;
+  }
+
+  .links {
+    margin-top: 18px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .links .btn {
+    justify-content: center;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 64px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .next:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+  }
+
+  .next-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .facts {
+      position: static;
+      order: -1;
+      margin-top: 24px;
+    }
+  }
+</style>

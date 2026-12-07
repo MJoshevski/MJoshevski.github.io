@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GameCard from "../components/GameCard.astro";
+import { getCollection } from "astro:content";
+
+const games = (await getCollection("released_games")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Released Games" description="Released games Matej Joshevski worked on, with breakdowns of the systems he built.">
+  <div class="container page">
+    <p class="label">Released games</p>
+    <h1>Games I've shipped</h1>
+    <p class="intro muted">
+      Each page breaks down the problems, my approach and the systems I built, with a gameplay trailer.
+    </p>
+    <div class="grid">
+      {
+        games.map((g) => (
+          <GameCard
+            href={`/released_games/${g.id}/`}
+            title={g.data.title}
+            description={g.data.description}
+            studio={g.data.studio}
+            role={g.data.role}
+            years={g.data.years}
+            platforms={g.data.platforms}
+            thumb={g.data.thumb}
+            award={g.data.award}
+          />
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    margin: 8px 0 10px;
+  }
+
+  .intro {
+    max-width: 600px;
+    margin: 0 0 36px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

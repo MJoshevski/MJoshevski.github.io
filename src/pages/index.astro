@@ -1,17 +1,249 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GameCard from "../components/GameCard.astro";
+import { getCollection } from "astro:content";
+import { profile, stats, experience } from "../data/profile";
 
+const games = (await getCollection("released_games")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <div class="hero">
+    <div class="container">
+      <p class="label">{profile.title}</p>
+      <h1>{profile.name}</h1>
+      <p class="tagline">{profile.tagline}</p>
+      <p class="where muted">{profile.location} · {profile.availability}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/released_games/">View games</a>
+        <a class="btn" href={profile.cv}>Download CV</a>
+        <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+      </div>
+
+      <dl class="stats">
+        {
+          stats.map((s) => (
+            <div>
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label">Released games</p>
+          <h2>Selected work</h2>
+        </div>
+        <a href="/released_games/">All games →</a>
+      </div>
+      <div class="grid">
+        {
+          games.map((g) => (
+            <GameCard
+              href={`/released_games/${g.id}/`}
+              title={g.data.title}
+              description={g.data.description}
+              studio={g.data.studio}
+              role={g.data.role}
+              years={g.data.years}
+              platforms={g.data.platforms}
+              thumb={g.data.thumb}
+              award={g.data.award}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="label">Experience</p>
+          <h2>Where I've worked</h2>
+        </div>
+        <a href={profile.cv}>Full CV →</a>
+      </div>
+      <ol class="timeline">
+        {
+          experience.map((e) => (
+            <li>
+              <span class="years">{e.years}</span>
+              <div>
+                <p class="role">
+                  {e.role} <span class="muted">@</span> <span class="studio">{e.studio}</span>
+                </p>
+                <p class="work muted">
+                  {e.work}
+                  {e.game && (
+                    <>
+                      {" "}
+                      <a href={`/released_games/${e.game}/`}>Details →</a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact">
+      <div>
+        <p class="label">Contact</p>
+        <h2>Let's talk</h2>
+        <p class="muted">Looking for senior or lead gameplay engineering roles, remote or on-site.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a class="btn" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 88px 0 64px;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 800;
+    margin: 10px 0 16px;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+    max-width: 620px;
+    margin: 0 0 8px;
+  }
+
+  .where {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    margin: 0 0 28px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin: 56px 0 0;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .stats div {
+    background: var(--bg);
+    padding: 18px 20px;
+  }
+
+  .stats dt {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .stats dd {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .timeline li:last-child {
+    border-bottom: none;
+  }
+
+  .years {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+
+  .timeline .role {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .studio {
+    color: var(--accent);
+  }
+
+  .work {
+    margin: 2px 0 0;
+    font-size: 0.93rem;
+  }
+
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .contact h2 {
+    font-size: 1.6rem;
+    margin: 6px 0 6px;
+  }
+
+  .contact p.muted {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .timeline li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>
