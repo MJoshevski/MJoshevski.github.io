@@ -19,7 +19,8 @@ export const stats = [
   { value: "17→<7 ms", label: "frame time cut on console" },
 ];
 
-// Shown as the experience timeline on the home page. `game` links to a released_games entry.
+// Shown as the experience timeline on the home page. `game` links to a released_games entry;
+// `href` links anywhere else.
 export const experience = [
   {
     years: "2025 – now",
@@ -52,6 +53,7 @@ export const experience = [
     role: "Unity Developer",
     studio: "CrazyLabs",
     work: "Licensed mobile games incl. Miraculous Ladybug & Cat Noir and Hotel Transylvania Adventures (150M+ downloads)",
+    href: "/released_games/#mobile",
   },
   {
     years: "2017 – 2019",

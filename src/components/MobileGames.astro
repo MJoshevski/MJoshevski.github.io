@@ -1,0 +1,167 @@
+---
+import { mobileIntro, mobileGames } from "../data/mobile";
+---
+
+<div class="mobile">
+  <div class="intro">
+    <p class="meta">
+      <span>{mobileIntro.studio}</span>
+      <span>·</span>
+      <span>{mobileIntro.role}</span>
+      <span>·</span>
+      <span>{mobileIntro.years}</span>
+      <span class="dl">{mobileIntro.downloads}</span>
+    </p>
+    <p class="muted">{mobileIntro.summary}</p>
+  </div>
+
+  <div class="games">
+    {
+      mobileGames.map((g) => (
+        <article class="game">
+          <video controls preload="none" poster={g.poster}>
+            <source src={g.video} type="video/mp4" />
+          </video>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src={g.icon} alt="" width="44" height="44" loading="lazy" />
+              <div>
+                <h3>{g.title}</h3>
+                <p class="genre muted">{g.genre}</p>
+              </div>
+            </div>
+            <div class="shots">
+              {g.screenshots.map((s, i) => (
+                <a href={s} target="_blank" rel="noopener">
+                  <img src={s} alt={`${g.title} screenshot ${i + 1}`} loading="lazy" />
+                </a>
+              ))}
+            </div>
+            <p class="links">
+              {g.links.map((l) => (
+                <a href={l.url} target="_blank" rel="noopener">
+                  {l.label} ↗
+                </a>
+              ))}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .intro {
+    max-width: 720px;
+    margin-bottom: 20px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+
+  .dl {
+    margin-left: 8px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0 7px;
+    font-weight: 600;
+  }
+
+  .intro .muted {
+    margin: 0;
+  }
+
+  .games {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .game {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #000;
+  }
+
+  .body {
+    padding: 16px 18px 18px;
+  }
+
+  .head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    flex: none;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  .genre {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+  }
+
+  .shots {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0 12px;
+    height: 84px;
+  }
+
+  .shots a {
+    flex: 0 1 auto;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .shots a:hover {
+    border-color: var(--accent);
+  }
+
+  .shots img {
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+  }
+
+  .links {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 760px) {
+    .games {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

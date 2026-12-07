@@ -59,6 +59,14 @@ const games = (await getCollection("released_games")).sort((a, b) => a.data.orde
           ))
         }
       </div>
+      <a class="also" href="/released_games/#mobile">
+        <span class="label">Also shipped</span>
+        <span>
+          Two licensed mobile games for CrazyLabs, <strong>Miraculous Ladybug &amp; Cat Noir</strong> and
+          <strong>Hotel Transylvania Adventures</strong>, with <strong class="hi">150M+ downloads</strong> combined
+        </span>
+        <span class="arrow">→</span>
+      </a>
     </div>
   </section>
 
@@ -82,10 +90,10 @@ const games = (await getCollection("released_games")).sort((a, b) => a.data.orde
                 </p>
                 <p class="work muted">
                   {e.work}
-                  {e.game && (
+                  {(e.game || e.href) && (
                     <>
                       {" "}
-                      <a href={`/released_games/${e.game}/`}>Details →</a>
+                      <a href={e.href ?? `/released_games/${e.game}/`}>Details →</a>
                     </>
                   )}
                 </p>
@@ -178,6 +186,38 @@ const games = (await getCollection("released_games")).sort((a, b) => a.data.orde
     gap: 20px;
   }
 
+  .also {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+    align-items: center;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .also:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+  }
+
+  .also strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .also .hi {
+    color: var(--accent);
+  }
+
+  .also .arrow {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
   .timeline {
     list-style: none;
     padding: 0;
@@ -244,6 +284,13 @@ const games = (await getCollection("released_games")).sort((a, b) => a.data.orde
     .timeline li {
       grid-template-columns: 1fr;
       gap: 2px;
+    }
+    .also {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .also .arrow {
+      display: none;
     }
   }
 </style>
